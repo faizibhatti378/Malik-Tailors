@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Order | Malik Tailors</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        form {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media screen and (max-width: 600px) {
+            .measurement-grid {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">MALIK <span
+                        style="font-weight: 300; margin-left: 8px;">TAILORS</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking.html" style="color: var(--secondary); font-weight: 600;">Book Order</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="booking-container" id="book">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <h1 style="font-size: 3rem;">Book Your Order</h1>
+                    <p>Provide your details and measurements for a perfect bespoke fit.</p>
+                </div>
+
+                <form action="#" id="measurementForm">
+                    <h3>Customer Details</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="customerName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="customerPhone" placeholder="e.g. 0324 4545385" required>
+                    </div>
+
+                    <h3 style="margin-top: 2.5rem;">Select Services</h3>
+                    <div class="form-group">
+                        <div class="services-checkbox-group"
+                            style="display: grid; grid-template-columns: 1fr; gap: 1rem; background: white; padding: 1.5rem; border-radius: 10px; border: 1px solid #ddd;">
+                            <!-- Service Row 1 -->
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 0.8rem; border-bottom: 1px solid #eee;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal; margin-bottom: 0; flex: 1;">
+                                    <input type="checkbox" name="service" value="Shalwar Kameez (Simple)"
+                                        data-price="1500" onchange="updatePrice()" style="width: auto;">
+                                    <span>Shalwar Kameez (Simple) - <span class="price">Rs. 1,500</span></span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <label
+                                        style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">Qty:</label>
+                                    <input type="number" name="qty_Shalwar_Kameez" value="1" min="1"
+                                        oninput="updatePrice()"
+                                        style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+                            </div>
+                            <!-- Service Row 2 -->
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 0.8rem; border-bottom: 1px solid #eee;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal; margin-bottom: 0; flex: 1;">
+                                    <input type="checkbox" name="service" value="Traditional Double Stitch"
+                                        data-price="1700" onchange="updatePrice()" style="width: auto;">
+                                    <span>Traditional Double Stitch - <span class="price">Rs. 1,700</span></span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <label
+                                        style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">Qty:</label>
+                                    <input type="number" name="qty_Double_Stitch" value="1" min="1"
+                                        oninput="updatePrice()"
+                                        style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+                            </div>
+                            <!-- Service Row 3 -->
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 0.8rem; border-bottom: 1px solid #eee;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal; margin-bottom: 0; flex: 1;">
+                                    <input type="checkbox" name="service" value="Bosaki Karandi" data-price="1700"
+                                        onchange="updatePrice()" style="width: auto;">
+                                    <span>Bosaki Karandi - <span class="price">Rs. 1,700</span></span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <label
+                                        style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">Qty:</label>
+                                    <input type="number" name="qty_Bosaki" value="1" min="1" oninput="updatePrice()"
+                                        style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+                            </div>
+                            <!-- Service Row 4 -->
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 0.8rem; border-bottom: 1px solid #eee;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal; margin-bottom: 0; flex: 1;">
+                                    <input type="checkbox" name="service" value="Designer Kurta with Pajama"
+                                        data-price="2000" onchange="updatePrice()" style="width: auto;">
+                                    <span>Designer Kurta with Pajama - <span class="price">Rs. 2,000</span></span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <label
+                                        style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">Qty:</label>
+                                    <input type="number" name="qty_Kurta" value="1" min="1" oninput="updatePrice()"
+                                        style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+                            </div>
+                            <!-- Service Row 5 -->
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 0.8rem; border-bottom: 1px solid #eee;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal; margin-bottom: 0; flex: 1;">
+                                    <input type="checkbox" name="service" value="School Uniform Set" data-price="1200"
+                                        onchange="updatePrice()" style="width: auto;">
+                                    <span>School Uniform Set - <span class="price">Rs. 1,200</span></span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <label
+                                        style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">Qty:</label>
+                                    <input type="number" name="qty_Uniform" value="1" min="1" oninput="updatePrice()"
+                                        style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+                            </div>
+                            <!-- Service Row 6 -->
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 15px;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: normal; margin-bottom: 0; flex: 1;">
+                                    <input type="checkbox" name="service" value="Casual Shirt" data-price="1000"
+                                        onchange="updatePrice()" style="width: auto;">
+                                    <span>Casual Shirt - <span class="price">Rs. 1,000</span></span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <label
+                                        style="font-size: 0.85rem; font-weight: normal; margin-bottom: 0;">Qty:</label>
+                                    <input type="number" name="qty_Shirt" value="1" min="1" oninput="updatePrice()"
+                                        style="width: 60px; padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="priceDisplay"
+                        style="margin: 1.5rem 0; padding: 1.5rem; background: var(--primary); color: white; border-radius: 12px; text-align: center; display: none; box-shadow: 0 4px 15px rgba(27, 38, 59, 0.2);">
+                        <h4 style="margin: 0; font-size: 1.1rem; opacity: 0.9;">Total Net Amount</h4>
+                        <span id="netAmount"
+                            style="color: var(--gold); font-size: 2.2rem; font-weight: 800; display: block; margin-top: 5px;">Rs.
+                            0</span>
+                    </div>
+
+                    <h3 style="margin-top: 2.5rem;">Measurements (Optional)</h3>
+                    <div class="measurement-grid">
+                        <div class="form-group">
+                            <label>Length (Lambai)</label>
+                            <input type="text" id="len" placeholder="e.g. 40 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Teera</label>
+                            <input type="text" id="teera" placeholder="e.g. 18 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Chest (Chaurai)</label>
+                            <input type="text" id="chest" placeholder="e.g. 22 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Waist (Kamar)</label>
+                            <input type="text" id="waist" placeholder="e.g. 20 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Sleeve (Bazu)</label>
+                            <input type="text" id="sleeve" placeholder="e.g. 24 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Neck (Hala/Gala)</label>
+                            <input type="text" id="neck" placeholder="e.g. 15 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Ready (Ghera)</label>
+                            <input type="text" id="ready" placeholder="e.g. 24 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Shalwar Length</label>
+                            <input type="text" id="shLen" placeholder="e.g. 38 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Pencha</label>
+                            <input type="text" id="pencha" placeholder="e.g. 8 inches">
+                        </div>
+                        <div class="form-group">
+                            <label>Neck Style</label>
+                            <select id="neckStyle">
+                                <option>Collar</option>
+                                <option>Ban (Band)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2.5rem;">Pickup Service</h3>
+                    <div class="form-group">
+                        <label>Address for Pickup</label>
+                        <textarea id="pickupAddress" placeholder="Enter your full address" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date & Time</label>
+                        <input type="datetime-local" id="timeSlot">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; margin-top: 2rem; padding: 1.2rem; font-size: 1.1rem;">Submit Order
+                        Now</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <a href="https://wa.me/923244545385" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer style="margin-top: 8rem;">
+        <div class="container" style="padding: 40px 0; border-top: 1px solid #eee; text-align: center;">
+            <p>&copy; 2026 Malik Tailors. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function updatePrice() {
+            const checkboxes = document.querySelectorAll('input[name="service"]:checked');
+            const display = document.getElementById('priceDisplay');
+            const amountSpan = document.getElementById('netAmount');
+
+            let total = 0;
+            checkboxes.forEach(cb => {
+                const row = cb.closest('div');
+                const qtyInput = row.querySelector('input[type="number"]');
+                const qty = parseInt(qtyInput.value) || 1;
+                total += parseInt(cb.getAttribute('data-price')) * qty;
+            });
+
+            if (total > 0) {
+                amountSpan.textContent = 'Rs. ' + total.toLocaleString();
+                display.style.display = 'block';
+            } else {
+                display.style.display = 'none';
+            }
+        }
+
+        document.getElementById('measurementForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get selected services
+            const services = [];
+            document.querySelectorAll('input[name="service"]:checked').forEach(cb => {
+                const row = cb.closest('div');
+                const qty = row.querySelector('input[type="number"]').value;
+                services.push({ name: cb.value, qty: qty });
+            });
+
+            if (services.length === 0) {
+                alert("Please select at least one service!");
+                return;
+            }
+
+            // Create customer object
+            const customerData = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                name: document.getElementById('customerName').value,
+                phone: document.getElementById('customerPhone').value,
+                services: services,
+                total: parseInt(document.getElementById('netAmount').textContent.replace(/\D/g, '')),
+                length: document.getElementById('len').value,
+                teera: document.getElementById('teera').value,
+                chest: document.getElementById('chest').value,
+                waist: document.getElementById('waist').value,
+                sleeve: document.getElementById('sleeve').value,
+                neck: document.getElementById('neck').value,
+                ready: document.getElementById('ready').value,
+                shLength: document.getElementById('shLen').value,
+                pencha: document.getElementById('pencha').value,
+                neckStyle: document.getElementById('neckStyle').value,
+                address: document.getElementById('pickupAddress').value,
+                timeSlot: document.getElementById('timeSlot').value
+            };
+
+            // Save to localStorage
+            let customers = JSON.parse(localStorage.getItem('malik_customers') || '[]');
+            customers.push(customerData);
+            localStorage.setItem('malik_customers', JSON.stringify(customers));
+
+            alert("Order Submitted Successfully! Your measurements have been saved.");
+            this.reset();
+            updatePrice();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

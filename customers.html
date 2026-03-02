@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Malik Tailors</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .admin-container {
+            padding: 80px 0;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .table-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: #fdfdfd;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            border-radius: 5px;
+        }
+
+        .btn-delete {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+        }
+
+        .search-bar {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body style="background: #f0f2f5;">
+
+    <div id="loginOverlay">
+        <h2 style="margin-bottom: 2rem;">Malik Tailoring Admin</h2>
+        <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; width: 300px;">
+            <label style="display: block; margin-bottom: 0.5rem; opacity: 0.8;">Admin Pin</label>
+            <input type="password" id="adminPin"
+                style="width: 100%; padding: 0.8rem; border-radius: 8px; border: none; margin-bottom: 1.5rem; text-align: center; letter-spacing: 5px;"
+                placeholder="****">
+            <button onclick="checkPin()" class="btn btn-gold" style="width: 100%;">Access Dashboard</button>
+            <p id="loginError"
+                style="color: #ff4d4d; font-size: 0.8rem; margin-top: 1rem; text-align: center; display: none;">Invalid
+                PIN. Access Denied!</p>
+            <p>&copy; 2026 Malik Tailors. All rights reserved.</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">MALIK <span
+                        style="font-weight: 300; margin-left: 8px;">TAILORS</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">View Site</a></li>
+                    <li><a href="booking.html">Test Booking Form</a></li>
+                    <li><a href="#" onclick="logout()" style="color: #ff4d4d; font-weight: 600;">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">Total Customers</p>
+                    <h2 id="totalCustomers">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">New Today</p>
+                    <h2 id="todayOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="customerSearch" placeholder="Search by name or phone..." oninput="renderTable()">
+                <button class="btn btn-gold" onclick="toggleForm()" id="addBtn"><i class="fas fa-plus"></i> New
+                    Entry</button>
+                <button class="btn btn-primary btn-small" onclick="exportData()"><i class="fas fa-file-export"></i>
+                    Export Data</button>
+            </div>
+
+            <!-- Manual Entry Form -->
+            <div id="manualEntryForm"
+                style="display: none; background: white; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Manual Measurement Entry</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="mName" placeholder="Full Name" required
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="mPhone" placeholder="03XXXXXXXXX" required
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Length (Lambai)</label>
+                        <input type="text" id="mLen" placeholder="e.g. 40"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Teera</label>
+                        <input type="text" id="mTeera" placeholder="e.g. 18"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Chest (Chaurai)</label>
+                        <input type="text" id="mChest" placeholder="e.g. 22"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Waist (Kamar)</label>
+                        <input type="text" id="mWaist" placeholder="e.g. 20"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Sleeve (Bazu)</label>
+                        <input type="text" id="mSleeve" placeholder="e.g. 24"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Neck (Hala)</label>
+                        <input type="text" id="mNeck" placeholder="e.g. 15"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Ready (Ghera)</label>
+                        <input type="text" id="mReady" placeholder="e.g. 24"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Shalwar Length</label>
+                        <input type="text" id="mShLen" placeholder="e.g. 38"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Pencha</label>
+                        <input type="text" id="mPencha" placeholder="e.g. 8"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    <div class="form-group">
+                        <label>Neck Style</label>
+                        <select id="mNeckStyle"
+                            style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                            <option>Collar</option>
+                            <option>Ban (Band)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button class="btn btn-gold" onclick="saveManualEntry()">Save Measurements</button>
+                    <button class="btn btn-primary" onclick="toggleForm()">Cancel</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Services</th>
+                            <th>Meas (L/C/W)</th>
+                            <th>Neck Style</th>
+                            <th>Total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const PIN = "1234"; // Default PIN, user can change later
+
+        function checkPin() {
+            const input = document.getElementById('adminPin').value;
+            if (input === PIN) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                sessionStorage.setItem('admin_access', 'true');
+                loadData();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        if (sessionStorage.getItem('admin_access') === 'true') {
+            document.getElementById('loginOverlay').style.display = 'none';
+        }
+
+        function logout() {
+            sessionStorage.removeItem('admin_access');
+            location.reload();
+        }
+
+        function loadData() {
+            renderTable();
+            updateStats();
+        }
+
+        function renderTable() {
+            const customers = JSON.parse(localStorage.getItem('malik_customers') || '[]');
+            const searchTerm = document.getElementById('customerSearch').value.toLowerCase();
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            customers.reverse().forEach((c, index) => {
+                if (c.name.toLowerCase().includes(searchTerm) || c.phone.includes(searchTerm)) {
+                    const row = `
+                        <tr>
+                            <td>${new Date(c.date).toLocaleDateString()}</td>
+                            <td style="font-weight: 600;">${c.name}</td>
+                            <td>${c.phone}</td>
+                            <td><small>${c.services.map(s => s.name + ' (x' + s.qty + ')').join(', ')}</small></td>
+                            <td>${c.length || '-'}/${c.chest || '-'}/${c.waist || '-'}</td>
+                            <td>${c.neckStyle || '-'}</td>
+                            <td style="font-weight: 600; color: var(--primary);">Rs. ${c.total.toLocaleString()}</td>
+                            <td class="action-btns">
+                                <button class="btn btn-primary btn-small" onclick="viewDetails(${index})">View</button>
+                                <button class="btn btn-delete btn-small" onclick="deleteCustomer(${index})">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.insertAdjacentHTML('beforeend', row);
+                }
+            });
+        }
+
+        function updateStats() {
+            const customers = JSON.parse(localStorage.getItem('malik_customers') || '[]');
+            document.getElementById('totalCustomers').textContent = customers.length;
+
+            const today = new Date().toLocaleDateString();
+            const todayCount = customers.filter(c => new Date(c.date).toLocaleDateString() === today).length;
+            document.getElementById('todayOrders').textContent = todayCount;
+        }
+
+        function deleteCustomer(index) {
+            if (confirm('Are you sure you want to delete this customer record?')) {
+                let customers = JSON.parse(localStorage.getItem('malik_customers') || '[]');
+                customers.reverse(); // Reverse back to original order index
+                customers.splice(index, 1);
+                customers.reverse(); // Return to display order
+                localStorage.setItem('malik_customers', JSON.stringify(customers));
+                renderTable();
+                updateStats();
+            }
+        }
+
+        function viewDetails(index) {
+            const customers = JSON.parse(localStorage.getItem('malik_customers') || '[]');
+            const c = customers.reverse()[index];
+            alert(`
+                Full Details for ${c.name}
+                -------------------------
+                Phone: ${c.phone}
+                Date: ${new Date(c.date).toLocaleString()}
+                Total Price: Rs. ${c.total}
+                
+                MEASUREMENTS:
+                Length: ${c.length} | Teera: ${c.teera}
+                Chest: ${c.chest} | Waist: ${c.waist}
+                Sleeve: ${c.sleeve} | Neck: ${c.neck}
+                Ready: ${c.ready} | Sh. Length: ${c.shLength}
+                Pencha: ${c.pencha} | Neck Style: ${c.neckStyle}
+                
+                PICKUP:
+                Address: ${c.address || 'N/A'}
+                Slot: ${c.timeSlot || 'N/A'}
+            `);
+        }
+
+        function toggleForm() {
+            const form = document.getElementById('manualEntryForm');
+            const btn = document.getElementById('addBtn');
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-times"></i> Close Form';
+            } else {
+                form.style.display = 'none';
+                btn.innerHTML = '<i class="fas fa-plus"></i> New Entry';
+            }
+        }
+
+        function saveManualEntry() {
+            const name = document.getElementById('mName').value;
+            const phone = document.getElementById('mPhone').value;
+
+            if (!name || !phone) {
+                alert("Name and Phone are required!");
+                return;
+            }
+
+            const customerData = {
+                date: new Date().toISOString(),
+                name: name,
+                phone: phone,
+                services: [{ name: 'Manual Entry', qty: 1 }],
+                total: 0,
+                length: document.getElementById('mLen').value,
+                teera: document.getElementById('mTeera').value,
+                chest: document.getElementById('mChest').value,
+                waist: document.getElementById('mWaist').value,
+                sleeve: document.getElementById('mSleeve').value,
+                neck: document.getElementById('mNeck').value,
+                ready: document.getElementById('mReady').value,
+                shLength: document.getElementById('mShLen').value,
+                pencha: document.getElementById('mPencha').value,
+                neckStyle: document.getElementById('mNeckStyle').value,
+                address: 'Manual Entry',
+                timeSlot: 'N/A'
+            };
+
+            let customers = JSON.parse(localStorage.getItem('malik_customers') || '[]');
+            customers.push(customerData);
+            localStorage.setItem('malik_customers', JSON.stringify(customers));
+
+            alert("Measurement Saved Successfully!");
+            // Reset fields
+            document.querySelectorAll('#manualEntryForm input').forEach(i => i.value = '');
+            toggleForm();
+            loadData();
+        }
+
+        function exportData() {
+            const data = localStorage.getItem('malik_customers');
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'malik_tailoring_data.json';
+            a.click();
+        }
+
+        window.onload = () => {
+            if (sessionStorage.getItem('admin_access') === 'true') {
+                loadData();
+            }
+        };
+    </script>
+</body>
+
+</html>

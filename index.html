@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malik Tailors | Premium Men's Wear & Uniforms</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">MALIK <span
+                        style="font-weight: 300; margin-left: 8px;">TAILORS</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" style="color: var(--secondary); font-weight: 600;">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking.html">Book Order</a></li>
+                </ul>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Crafting Perfection,<br>Stitching Confidence.</h1>
+                <p>Premium Bespoke Tailoring for Modern Gentlemen and Corporate Excellence. Experience the Perfect Fit
+                    with On-time Delivery.</p>
+                <div class="hero-btns">
+                    <a href="booking.html" class="btn btn-gold">
+                        <i class="fas fa-shopping-bag" style="margin-right: 8px;"></i>Order Service
+                    </a>
+                    <a href="services.html" class="btn btn"
+                        style="border: 1px solid white; color: white; margin-left: 1rem;">View Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container feature-grid">
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fas fa-scissors" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    </div>
+                    <h3>Perfect Fitting</h3>
+                    <p>Expert adjustments ensuring every garment fits your unique body type flawlessly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fas fa-clock" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    </div>
+                    <h3>On-time Delivery</h3>
+                    <p>We respect your time. Guaranteed delivery on your scheduled dates.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fas fa-star" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    </div>
+                    <h3>Premium Quality</h3>
+                    <p>Using the finest threads and buttons to ensure durability and style.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Customer Feedback</h2>
+                    <p style="color: var(--text-muted);">What our clients say about our craftsmanship.</p>
+                </div>
+
+                <div class="reviews-grid" id="reviewsContainer">
+                    <!-- Sample Review 1 -->
+                    <div class="review-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"The fit of my wedding suit was absolutely perfect. Malik Tailoring truly
+                            knows their craft!"</p>
+                        <h4 class="customer-name">- Ahmed Khan</h4>
+                    </div>
+                    <!-- Sample Review 2 -->
+                    <div class="review-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="review-text">"Excellent uniform stitching for my staff. Delivered right on time as
+                            promised."</p>
+                        <h4 class="customer-name">- Sarah Johnson</h4>
+                    </div>
+                </div>
+
+                <div class="add-review"
+                    style="margin-top: 5rem; max-width: 600px; margin-left: auto; margin-right: auto; background: #f9f9f9; padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3 style="margin-bottom: 1.5rem; text-align: center;">Leave a Review</h3>
+                    <form id="reviewForm">
+                        <div class="rating-input" style="text-align: center; margin-bottom: 1.5rem;">
+                            <p style="margin-bottom: 0.5rem; font-weight: 600;">Your Rating:</p>
+                            <div class="star-rating" id="starRating">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="selectedRating" value="0">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <input type="text" id="reviewerName" placeholder="Your Name" required
+                                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid #ddd; font-family: inherit;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <textarea id="reviewComment" rows="4" placeholder="Share your experience..." required
+                                style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid #ddd; font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="https://wa.me/923244545385" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <div class="container" style="padding: 40px 0; border-top: 1px solid #eee; text-align: center;">
+            <p>&copy; 2026 Malik Tailors. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/mobile-nav.js"></script>
+</body>
+
+</html>

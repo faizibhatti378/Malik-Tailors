@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Malik Tailors</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eee;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(13, 27, 42, 0.95));
+            color: white;
+            padding: 2.5rem 2rem 2rem;
+            opacity: 1;
+            /* Always visible to ensure titles are readable */
+            transition: var(--transition);
+        }
+
+        .overlay h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--gold);
+            /* Keep a small gold accent line */
+            padding-left: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .overlay p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            transform: translateY(20px);
+            transition: var(--transition);
+            visibility: hidden;
+            padding-left: 18px;
+        }
+
+        .gallery-item:hover .overlay {
+            padding-bottom: 3rem;
+        }
+
+        .gallery-item:hover .overlay p {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 27, 42, 0.2);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::after {
+            background: rgba(13, 27, 42, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-item {
+                height: 300px;
+            }
+
+            .overlay p {
+                visibility: visible;
+                opacity: 0.9;
+                transform: translateY(0);
+                font-size: 0.85rem;
+            }
+
+            .overlay h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">MALIK <span
+                        style="font-weight: 300; margin-left: 8px;">TAILORS</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html" style="color: var(--secondary); font-weight: 600;">Portfolio</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking.html">Book Order</a></li>
+                </ul>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h1 style="font-size: 3rem;">Our Masterpieces</h1>
+                <p>A showcase of our finest stitching work, from traditional wear to modern suiting.</p>
+            </div>
+
+            <div class="gallery">
+                <!-- Shalwar Kameez Section -->
+                <div class="gallery-item">
+                    <img src="assets/sk-white-headless.png" alt="White Shalwar Kameez">
+                    <div class="overlay">
+                        <h3>Classic White Shalwar Kameez</h3>
+                        <p>Master-tailored cotton for a sharp, traditional look.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/sk-blue-headless.png" alt="Dark Blue Kameez">
+                    <div class="overlay">
+                        <h3>Designer Navy Kameez</h3>
+                        <p>Premium wash-and-wear with elegant neck embroidery.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/sk-black-headless.png" alt="Black Shalwar Kameez">
+                    <div class="overlay">
+                        <h3>Signature Black Kameez</h3>
+                        <p>Sophisticated stitching for formal evening events.</p>
+                    </div>
+                </div>
+
+                <!-- Shirts Section -->
+                <div class="gallery-item">
+                    <img src="assets/shirt-formal.png" alt="Formal Shirt">
+                    <div class="overlay">
+                        <h3>Bespoke Formal Shirt</h3>
+                        <p>Stiff collars and perfect fit for professional attire.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/shirt-casual.png" alt="Casual Shirt">
+                    <div class="overlay">
+                        <h3>Custom Casual Shirt</h3>
+                        <p>High-quality stitching for a comfortable yet stylish look.</p>
+                    </div>
+                </div>
+
+                <!-- Event Specific Section -->
+                <div class="gallery-item">
+                    <img src="assets/sk-eid-headless.png" alt="Eid Special Shalwar Kameez">
+                    <div class="overlay">
+                        <h3>Eid Collection 2026</h3>
+                        <p>Elegant pastel shades with intricate festive embroidery.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/sk-wedding-headless.png" alt="Wedding Wear Shalwar Kameez">
+                    <div class="overlay">
+                        <h3>Wedding Royale</h3>
+                        <p>Luxury fabrics and handcrafted waistcoats for your big day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="https://wa.me/923244545385" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer style="margin-top: 5rem;">
+        <div class="container" style="padding: 40px 0; border-top: 1px solid #eee; text-align: center;">
+            <p>&copy; 2026 Malik Tailors. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/mobile-nav.js"></script>
+</body>
+
+</html>
